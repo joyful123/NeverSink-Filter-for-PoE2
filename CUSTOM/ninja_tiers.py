@@ -13,7 +13,7 @@ LEAGUE = "Conquerors of Wraeclast"
 CATEGORIES = ["Currency", "Essences", "Runes", "SoulCores", "Idols", "Ritual", "Breach",
               "Delirium", "Abyss", "Verisium", "Expedition"]
 # thresholds in Exalted Orbs
-TIERS = [("s", 100.0), ("a", 15.0), ("b", 4.0), ("c", 1.0)]
+TIERS = [("s", 100.0), ("a", 10.0), ("b", 3.0), ("c", 1.0)]
 MIN_VOLUME_DIV = 0.2   # ignore thinly traded items (price can be fake)
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = ROOT / "NeverSink's filter 2 - 2-SEMI-STRICT.filter"
