@@ -11,7 +11,11 @@ import csv, datetime, json, pathlib, re, sys, urllib.parse, urllib.request
 
 LEAGUE = "Conquerors of Wraeclast"
 CATEGORIES = ["Currency", "Essences", "Runes", "SoulCores", "Idols", "Ritual", "Breach",
-              "Delirium", "Abyss", "Verisium", "Expedition"]
+              "Delirium", "Abyss", "Verisium", "Expedition", "Fragments", "LineageSupportGems"]
+# price table only (names are not plain BaseTypes, or category may not exist; empty ones are skipped)
+CSV_ONLY = ["UncutGems", "Waystones", "Tablets", "Relics", "Jewels", "Ultimatum", "Incursion",
+            "Talismans", "Catalysts", "Omens", "DistilledEmotions", "Coins", "Wombgifts", "Vaults",
+            "Logbooks", "Expedition Logbooks", "Keys", "Splinters"]
 # thresholds in Exalted Orbs
 TIERS = [("s", 100.0), ("a", 10.0), ("b", 3.0), ("c", 1.0)]
 MIN_VOLUME_DIV = 0.2   # ignore thinly traded items (price can be fake)
@@ -41,7 +45,7 @@ def neversink_styles():
 
 def main():
     rows = []
-    for cat in CATEGORIES:
+    for cat in CATEGORIES + CSV_ONLY:
         try:
             d = fetch(cat)
         except Exception as e:
@@ -69,6 +73,8 @@ def main():
     unknown = sorted({r["name"] for r in rows if r["name"] not in known})
     buckets = {t: [] for t, _ in TIERS}
     for r in rows:
+        if r["category"] in CSV_ONLY:
+            continue
         if r["name"] not in known:   # name not in NeverSink's filter: may be invalid in game, skip
             continue
         if r["volume_div"] < MIN_VOLUME_DIV and r["exalted"] < 100:
@@ -90,7 +96,8 @@ def main():
         out += [f"Show # ECONOMY tier {t.upper()} (poe.ninja {today})", f"\tBaseType == {names}"] + styles[t] + [""]
     out += ["#" + "=" * 111, "# END ECONOMY OVERRIDES", "#" + "=" * 111, ""]
     (ROOT / "CUSTOM" / "economy-overrides.filter").write_text("\n".join(out) + "\n", encoding="utf-8")
-    print({t: len(v) for t, v in buckets.items()}, "rows", len(rows))
+    from collections import Counter
+    print({t: len(v) for t, v in buckets.items()}, "rows", len(rows), dict(Counter(r["category"] for r in rows)))
 
 
 if __name__ == "__main__":
