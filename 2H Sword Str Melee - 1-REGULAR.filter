@@ -2,7 +2,7 @@
 # NeverSink's Indepth Loot Filter - for Path of Exile 2
 #===============================================================================================================
 # VERSION:  1.0.0a
-# TYPE:     2-SEMI-STRICT
+# TYPE:     1-REGULAR
 # STYLE:    DEFAULT
 # AUTHOR:   NeverSink
 # BUILDNOTES: Filter generated with NeverSink's FilterpolishZ and the domainlanguage Exo.
@@ -604,14 +604,14 @@ Show # %D6 $type->exoticmods $tier->cm2handed !exotics_identifiedmod
 	MinimapIcon 0 Blue Diamond
 
 #===============================================================================================================
-# PARIFAT OVERRIDES - Duelist, two-handed sword melee (Str), leveling + early maps
+# 2H SWORD STR MELEE OVERRIDES - Duelist / Warrior-style two-handed sword melee (Str armour), leveling + early maps
 # Placed before [[0500]]: exotic bases, exceptional (quality/sockets), Kalandra/Breach rings, chancing bases keep NeverSink styling.
 # Source: joyful123/NeverSink-Filter-for-PoE2 / CUSTOM/. Rebuild with: python3 CUSTOM/build.py
 # Patch 1.0.0, league Conquerors of Wraeclast. Rules here win over everything below them.
 #===============================================================================================================
 
 # 1) Rare two-handed swords: the main upgrade slot. Loud.
-Show # PARIFAT rare 2H sword
+Show # 2HSWORD rare 2H sword
 	Rarity Rare
 	Class == "Two Hand Swords"
 	AreaLevel <= 70
@@ -624,7 +624,7 @@ Show # PARIFAT rare 2H sword
 	MinimapIcon 0 Orange Star
 
 # 2) Rare boots: hunting movement speed + resistances.
-Show # PARIFAT rare boots
+Show # 2HSWORD rare boots
 	Rarity Rare
 	Class == "Boots"
 	AreaLevel <= 70
@@ -637,7 +637,7 @@ Show # PARIFAT rare boots
 	MinimapIcon 1 Cyan Square
 
 # 3) Rare rings / amulets / belts: resistances (lightning!), life, Str.
-Show # PARIFAT rare jewellery
+Show # 2HSWORD rare jewellery
 	Rarity Rare
 	Class == "Rings" "Amulets" "Belts"
 	AreaLevel <= 70
@@ -650,7 +650,7 @@ Show # PARIFAT rare jewellery
 	MinimapIcon 1 Yellow Diamond
 
 # 4) Magic boots: can roll movement speed; cheap to check.
-Show # PARIFAT magic boots
+Show # 2HSWORD magic boots
 	Rarity Magic
 	Class == "Boots"
 	AreaLevel <= 64
@@ -659,7 +659,7 @@ Show # PARIFAT magic boots
 	SetBackgroundColor 30 0 70 255
 
 # 5) Normal/magic two-handed swords: bases for Essence / Regal crafting.
-Show # PARIFAT normal-magic 2H sword bases
+Show # 2HSWORD normal-magic 2H sword bases
 	Rarity Normal Magic
 	Class == "Two Hand Swords"
 	AreaLevel <= 64
@@ -669,7 +669,7 @@ Show # PARIFAT normal-magic 2H sword bases
 	MinimapIcon 2 Orange Star
 
 # 6) Rare pure-armour (Str) body/helmet/gloves: highlight a bit more than default.
-Show # PARIFAT rare Str armour
+Show # 2HSWORD rare Str armour
 	Rarity Rare
 	Class == "Body Armours" "Helmets" "Gloves"
 	BaseArmour > 0
@@ -682,7 +682,7 @@ Show # PARIFAT rare Str armour
 	MinimapIcon 2 White Square
 
 #===============================================================================================================
-# END PARIFAT OVERRIDES
+# END 2H SWORD STR MELEE OVERRIDES
 #===============================================================================================================
 
 #===============================================================================================================
@@ -1661,18 +1661,18 @@ Show # %D5 $type->endgame->flasks $tier->toplevelflasks
 	SetBorderColor 245 175 0
 	SetBackgroundColor 10 60 40
 
-#Show # %D1 $type->endgame->flasks $tier->earlymappinglifemana !typebased_flaskcharms
-#	Mirrored False
-#	Corrupted False
-#	Quality 0
-#	ItemLevel >= 65
-#	Rarity Normal Magic
-#	BaseType == "Ultimate Life Flask" "Ultimate Mana Flask"
-#	AreaLevel >= 65
-#	AreaLevel <= 67
-#	SetFontSize 40
-#	SetBorderColor 100 100 100
-#	SetBackgroundColor 10 60 40
+Show # %D1 $type->endgame->flasks $tier->earlymappinglifemana !typebased_flaskcharms
+	Mirrored False
+	Corrupted False
+	Quality 0
+	ItemLevel >= 65
+	Rarity Normal Magic
+	BaseType == "Ultimate Life Flask" "Ultimate Mana Flask"
+	AreaLevel >= 65
+	AreaLevel <= 67
+	SetFontSize 40
+	SetBorderColor 100 100 100
+	SetBackgroundColor 10 60 40
 
 #===============================================================================================================
 # [[1000]] Endgame Charms
@@ -2110,14 +2110,14 @@ Show # %D2 $type->endgame->salvagable $tier->socketssmall2 !itemproperty_salvage
 	SetFontSize 35
 	SetBorderColor 127 127 127
 
-#Show # %D1 $type->endgame->salvagable $tier->socketsothers !itemproperty_salvage2
-#	Sockets > 0
-#	UnidentifiedItemTier <= 2
-#	Rarity Normal Magic
-#	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
-#	AreaLevel >= 65
-#	SetFontSize 35
-#	SetBorderColor 127 127 127
+Show # %D1 $type->endgame->salvagable $tier->socketsothers !itemproperty_salvage2
+	Sockets > 0
+	UnidentifiedItemTier <= 2
+	Rarity Normal Magic
+	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	AreaLevel >= 65
+	SetFontSize 35
+	SetBorderColor 127 127 127
 
 Show # $type->special->alwaysshow $tier->any !exotics_dtier
 	AlwaysShow True
@@ -2333,12 +2333,12 @@ Show # %D4 $type->rr $tier->t3_other !gear_highlightedsize
 
 # !! Waypoint c6.rare.t4.all : "Rare Endgame Items - T4 (55ish+ gear), no tier" : "Rares"
 
-#Show # %D1 $type->rr $tier->t4_a1 !gear_weakrare2
-#	ItemLevel >= 75
-#	Rarity Rare
-#	BaseType == "Anima Quarterstaff" "Attuned Focus" "Aureate Targe" "Blunt Quiver" "Buckled Wraps" "Burnished Gauntlets" "Cavalry Bow" "Charged Dirk" "Cinquedea" "Clockwork Trap" "Closed Helm" "Conscripted Instrument" "Corsair Cap" "Covered Sabatons" "Cursed Blade" "Dark Blade" "Decorated Helm" "Defiant Tower Shield" "Deified Crest Shield" "Detailed Mitts" "Edged Buckler" "Embroidered Gloves" "Empyreal Crest Shield" "Esoteric Crossbow" "Execratus Hammer" "Exquisite Vest" "Fierce Greathelm" "Fine Bracers" "Flamberge" "Flared Boots" "Flax Sandals" "Flexile Sabatons" "Furtive Wraps" "Giant Maul" "Gilded Vestments" "Gilt Leggings" "Gladiator Armour" "Glorious Plate" "Goldcast Cuffs" "Gothic Sword" "Graceful Quarterstaff" "Hardleather Coat" "Havoc Raiment" "Heavy Bow" "Helix Spear" "Hexed Blade" "Hungering Longsword" "Hunting Shoes" "Intricate Gloves" "Ironwood Shortbow" "Jade Tiara" "Jaw Trap" "Kalguuran Cuffs" "Lamellar Mail" "Laminate Buckler" "Lavish Crown" "Leatherbound Hood" "Lizardscale Boots" "Lumbering Talisman" "Lumen Mace" "Monastic Garb" "Mortuary Sword" "Mosaic Targe" "Noble Circlet" "Pauascale Gloves" "Phalanx Tower Shield" "Plate Gauntlets" "Precise Greathammer" "Radiant Focus" "Reckoner Jacket" "Reefsteel Greaves" "Refined Trap" "Revered Vestments" "Roaring Talisman" "Sentinel Greathelm" "Serrated Quiver" "Shaded Mask" "Smooth Quarterstaff" "Solid Mask" "Spined Bracers" "Spiral Wraps" "Steelpoint Shoes" "Strider Vest" "Striking Spear" "Studded Sandals" "Titan Mitts" "Torment Club" "Twilight Tiara" "Velour Shoes" "Velvet Cap" "Weaver Leggings" "Wingbeat Talisman"
-#	SetFontSize 32
-#	SetBackgroundColor 80 80 80 190
+Show # %D1 $type->rr $tier->t4_a1 !gear_weakrare2
+	ItemLevel >= 75
+	Rarity Rare
+	BaseType == "Anima Quarterstaff" "Attuned Focus" "Aureate Targe" "Blunt Quiver" "Buckled Wraps" "Burnished Gauntlets" "Cavalry Bow" "Charged Dirk" "Cinquedea" "Clockwork Trap" "Closed Helm" "Conscripted Instrument" "Corsair Cap" "Covered Sabatons" "Cursed Blade" "Dark Blade" "Decorated Helm" "Defiant Tower Shield" "Deified Crest Shield" "Detailed Mitts" "Edged Buckler" "Embroidered Gloves" "Empyreal Crest Shield" "Esoteric Crossbow" "Execratus Hammer" "Exquisite Vest" "Fierce Greathelm" "Fine Bracers" "Flamberge" "Flared Boots" "Flax Sandals" "Flexile Sabatons" "Furtive Wraps" "Giant Maul" "Gilded Vestments" "Gilt Leggings" "Gladiator Armour" "Glorious Plate" "Goldcast Cuffs" "Gothic Sword" "Graceful Quarterstaff" "Hardleather Coat" "Havoc Raiment" "Heavy Bow" "Helix Spear" "Hexed Blade" "Hungering Longsword" "Hunting Shoes" "Intricate Gloves" "Ironwood Shortbow" "Jade Tiara" "Jaw Trap" "Kalguuran Cuffs" "Lamellar Mail" "Laminate Buckler" "Lavish Crown" "Leatherbound Hood" "Lizardscale Boots" "Lumbering Talisman" "Lumen Mace" "Monastic Garb" "Mortuary Sword" "Mosaic Targe" "Noble Circlet" "Pauascale Gloves" "Phalanx Tower Shield" "Plate Gauntlets" "Precise Greathammer" "Radiant Focus" "Reckoner Jacket" "Reefsteel Greaves" "Refined Trap" "Revered Vestments" "Roaring Talisman" "Sentinel Greathelm" "Serrated Quiver" "Shaded Mask" "Smooth Quarterstaff" "Solid Mask" "Spined Bracers" "Spiral Wraps" "Steelpoint Shoes" "Strider Vest" "Striking Spear" "Studded Sandals" "Titan Mitts" "Torment Club" "Twilight Tiara" "Velour Shoes" "Velvet Cap" "Weaver Leggings" "Wingbeat Talisman"
+	SetFontSize 32
+	SetBackgroundColor 80 80 80 190
 
 Show # %D2 $type->rr $tier->t4_a2 !gear_weakrare1
 	ItemLevel >= 70
@@ -2358,12 +2358,12 @@ Show # %D3 $type->rr $tier->t4_other !gear_weakrare1
 
 # !! Waypoint c6.rare.t5.all : "Rare Endgame Items - T5 (lower), no tier" : "Rares"
 
-#Show # %D1 $type->rr $tier->t5_a1 !gear_weakrare2
-#	ItemLevel >= 75
-#	Rarity Rare
-#	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
-#	SetFontSize 32
-#	SetBackgroundColor 80 80 80 190
+Show # %D1 $type->rr $tier->t5_a1 !gear_weakrare2
+	ItemLevel >= 75
+	Rarity Rare
+	Class == "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	SetFontSize 32
+	SetBackgroundColor 80 80 80 190
 
 Show # %D2 $type->rr $tier->t5_a2 !gear_weakrare2
 	ItemLevel >= 70
@@ -2460,13 +2460,13 @@ Show # %D2 $type->rare->salvagable $tier->socketssmall2 !itemproperty_salvage2
 	SetFontSize 35
 	SetBorderColor 127 127 127
 
-#Show # %D1 $type->rare->salvagable $tier->socketsothers !itemproperty_salvage2
-#	Sockets > 0
-#	ItemLevel >= 65
-#	Rarity Rare
-#	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
-#	SetFontSize 35
-#	SetBorderColor 127 127 127
+Show # %D1 $type->rare->salvagable $tier->socketsothers !itemproperty_salvage2
+	Sockets > 0
+	ItemLevel >= 65
+	Rarity Rare
+	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	SetFontSize 35
+	SetBorderColor 127 127 127
 
 #===============================================================================================================
 # [[1700]] Hide Layer 2 - Rare Gear
@@ -3850,7 +3850,7 @@ Show # %H2 $type->currency $tier->supplymagic !currency_supply2
 	SetTextColor 220 175 132
 	SetBorderColor 220 175 132
 
-Hide # %H1 $type->currency $tier->supplieslow !currency_supply4
+Show # %H1 $type->currency $tier->supplieslow !currency_supply4
 	Class == "Incubators" "Stackable Currency"
 	BaseType == "Scroll of Wisdom" "Transmutation Shard"
 	SetFontSize 35
