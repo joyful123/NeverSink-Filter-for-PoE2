@@ -76,6 +76,37 @@ Show # 2HSWORD rare Str armour
 	SetBackgroundColor 50 35 20 255
 	MinimapIcon 2 White Square
 
+# 7) HIDE leveling clutter that a two-handed sword Str build never uses.
+#    NeverSink shows ALL normal/magic gear while leveling (FilterBlade per-class toggles, no area limit).
+#    Items with quality or sockets are kept (salvage), exceptional/exotic bases are caught above this block.
+Hide # 2HSWORD hide off-build weapons and shields
+	Rarity Normal Magic
+	Quality 0
+	Sockets 0
+	Class == "Wands" "Foci" "Sceptres" "Staves" "Bows" "Quivers" "Crossbows" "Spears" "Talismans" "Quarterstaves" "Daggers" "Traps" "One Hand Swords" "One Hand Maces" "Bucklers" "Targes" "Crest Shields" "Tower Shields"
+	AreaLevel <= 64
+	SetFontSize 18
+	DisableDropSound True
+
+Hide # 2HSWORD hide all white armour (no use while leveling)
+	Rarity Normal
+	Quality 0
+	Sockets 0
+	Class == "Body Armours" "Boots" "Gloves" "Helmets"
+	AreaLevel <= 64
+	SetFontSize 18
+	DisableDropSound True
+
+Hide # 2HSWORD hide magic evasion / energy shield armour (keep armour and hybrids with armour)
+	Rarity Magic
+	Quality 0
+	Sockets 0
+	BaseArmour 0
+	Class == "Body Armours" "Gloves" "Helmets"
+	AreaLevel <= 64
+	SetFontSize 18
+	DisableDropSound True
+
 #===============================================================================================================
 # END 2H SWORD STR MELEE OVERRIDES
 #===============================================================================================================
