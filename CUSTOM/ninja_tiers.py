@@ -15,7 +15,7 @@ CATEGORIES = ["Currency", "Essences", "Runes", "SoulCores", "Idols", "Ritual", "
 # price table only (names are not plain BaseTypes, or category may not exist; empty ones are skipped)
 CSV_ONLY = ["UncutGems", "Waystones", "Tablets", "Relics", "Jewels", "Ultimatum", "Incursion",
             "Talismans", "Catalysts", "Omens", "DistilledEmotions", "Coins", "Wombgifts", "Vaults",
-            "Logbooks", "Expedition Logbooks", "Keys", "Splinters"]
+            "Logbooks", "Keys", "Splinters"]
 # thresholds in Exalted Orbs
 TIERS = [("s", 100.0), ("a", 10.0), ("b", 3.0), ("c", 1.0)]
 MIN_VOLUME_DIV = 0.2   # ignore thinly traded items (price can be fake)
