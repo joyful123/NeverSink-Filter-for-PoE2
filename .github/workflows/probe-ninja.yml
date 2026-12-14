@@ -1,0 +1,16 @@
+name: probe-ninja
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (filter-updater)"
+          for u in \
+            "https://poe.ninja/poe2/api/data/index-state" \
+            "https://poe.ninja/poe2/api/data/getindexstate" \
+            "https://poe.ninja/api/data/index-state" \
+            "https://poe.ninja/poe2/api/economy/exchange/current/overview?league=Conquerors%20of%20Wraeclast&type=Currency" \
+            "https://poe.ninja/poe2/api/economy/temp/overview?leagueName=Conquerors%20of%20Wraeclast&overviewName=Currency" \
+            "https://poe.ninja/poe2/api/economy/currencyexchange/overview?leagueName=Conquerors%20of%20Wraeclast&overviewName=Currency" ; do
+            echo "=== $u"; curl -s -A "$UA" -w '\nHTTP %{http_code}\n' "$u" | head -c 1500; echo; done
