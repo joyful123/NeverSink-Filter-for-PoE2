@@ -1,7 +1,8 @@
 #===============================================================================================================
 # PARIFAT OVERRIDES - Duelist, two-handed sword melee (Str), leveling + early maps
+# Placed before [[0500]]: exotic bases, exceptional (quality/sockets), Kalandra/Breach rings, chancing bases keep NeverSink styling.
 # Source: joyful123/NeverSink-Filter-for-PoE2 / CUSTOM/. Rebuild with: python3 CUSTOM/build.py
-# Patch 1.0.0, league Conquerors of Wraeclast. Rules here win over everything below.
+# Patch 1.0.0, league Conquerors of Wraeclast. Rules here win over everything below them.
 #===============================================================================================================
 
 # 1) Rare two-handed swords: the main upgrade slot. Loud.
