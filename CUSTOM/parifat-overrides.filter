@@ -1,0 +1,81 @@
+#===============================================================================================================
+# PARIFAT OVERRIDES - Duelist, two-handed sword melee (Str), leveling + early maps
+# Source: joyful123/NeverSink-Filter-for-PoE2 / CUSTOM/. Rebuild with: python3 CUSTOM/build.py
+# Patch 1.0.0, league Conquerors of Wraeclast. Rules here win over everything below.
+#===============================================================================================================
+
+# 1) Rare two-handed swords: the main upgrade slot. Loud.
+Show # PARIFAT rare 2H sword
+	Rarity Rare
+	Class == "Two Hand Swords"
+	AreaLevel <= 70
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 120 0 255
+	SetBackgroundColor 120 40 0 255
+	PlayAlertSound 1 300
+	PlayEffect Orange
+	MinimapIcon 0 Orange Star
+
+# 2) Rare boots: hunting movement speed + resistances.
+Show # PARIFAT rare boots
+	Rarity Rare
+	Class == "Boots"
+	AreaLevel <= 70
+	SetFontSize 44
+	SetTextColor 255 255 255 255
+	SetBorderColor 0 220 255 255
+	SetBackgroundColor 0 60 80 255
+	PlayAlertSound 2 300
+	PlayEffect Cyan
+	MinimapIcon 1 Cyan Square
+
+# 3) Rare rings / amulets / belts: resistances (lightning!), life, Str.
+Show # PARIFAT rare jewellery
+	Rarity Rare
+	Class == "Rings" "Amulets" "Belts"
+	AreaLevel <= 70
+	SetFontSize 44
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 0 255
+	SetBackgroundColor 75 75 0 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 1 Yellow Diamond
+
+# 4) Magic boots: can roll movement speed; cheap to check.
+Show # PARIFAT magic boots
+	Rarity Magic
+	Class == "Boots"
+	AreaLevel <= 64
+	SetFontSize 40
+	SetBorderColor 0 220 255 255
+	SetBackgroundColor 30 0 70 255
+
+# 5) Normal/magic two-handed swords: bases for Essence / Regal crafting.
+Show # PARIFAT normal-magic 2H sword bases
+	Rarity Normal Magic
+	Class == "Two Hand Swords"
+	AreaLevel <= 64
+	SetFontSize 40
+	SetBorderColor 255 120 0 255
+	SetBackgroundColor 40 20 0 255
+	MinimapIcon 2 Orange Star
+
+# 6) Rare pure-armour (Str) body/helmet/gloves: highlight a bit more than default.
+Show # PARIFAT rare Str armour
+	Rarity Rare
+	Class == "Body Armours" "Helmets" "Gloves"
+	BaseArmour > 0
+	BaseEvasion 0
+	BaseEnergyShield 0
+	AreaLevel <= 64
+	SetFontSize 42
+	SetBorderColor 200 200 200 255
+	SetBackgroundColor 50 35 20 255
+	MinimapIcon 2 White Square
+
+#===============================================================================================================
+# END PARIFAT OVERRIDES
+#===============================================================================================================
+
