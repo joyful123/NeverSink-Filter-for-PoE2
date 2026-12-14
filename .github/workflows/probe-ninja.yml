@@ -4,19 +4,5 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          B="https://poe.ninja/poe2/api/economy/exchange/current/overview?league=Conquerors%20of%20Wraeclast&type="
-          curl -s "${B}Currency" > c.json
-          python3 - <<'PY'
-          import json
-          d=json.load(open('c.json'))
-          print('keys',list(d.keys()))
-          for k,v in d.items():
-              if isinstance(v,list): print(k,len(v),json.dumps(v[:2])[:700])
-              else: print(k,json.dumps(v)[:400])
-          PY
-          for t in Fragments Essences Runes SoulCores Idols Omens Expedition Ritual Breach Delirium Abyss Catalysts DistilledEmotions UncutGems LineageSupportGems Talismans Verisium Incursion Ultimatum; do
-            printf "%s: " $t; curl -s "${B}$t" | python3 -c "import sys,json
-try:
-            d=json.load(sys.stdin); print(len(d.get('lines',[])), [i['name'] for i in d.get('items',[])][:4])
-except Exception as e: print('ERR',e)"; done
+      - uses: actions/checkout@v4
+      - run: python3 CUSTOM/ninja_probe.py
