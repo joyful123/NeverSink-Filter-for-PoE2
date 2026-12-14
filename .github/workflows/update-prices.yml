@@ -1,0 +1,30 @@
+name: update-prices
+on:
+  schedule:
+    - cron: "17 4 * * *"   # daily, 04:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync fork with NeverSink upstream (best effort)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST repos/${{ github.repository }}/merge-upstream -f branch=main && git pull --ff-only origin main
+      - name: Prices from poe.ninja -> tiers
+        run: python3 CUSTOM/ninja_tiers.py
+      - name: Rebuild filters
+        run: python3 CUSTOM/build.py
+      - name: Commit
+        run: |
+          git config user.name "price-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A CUSTOM "2H Sword Str Melee - "*.filter
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "Prices from poe.ninja $(date -u +%F)"
+          git push
