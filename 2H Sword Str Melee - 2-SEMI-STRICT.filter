@@ -610,6 +610,41 @@ Show # %D6 $type->exoticmods $tier->cm2handed !exotics_identifiedmod
 # Patch 1.0.0, league Conquerors of Wraeclast. Rules here win over everything below them.
 #===============================================================================================================
 
+# 0) Currency tier fixes from poe.ninja (screenshot 2026-12-14, Conquerors of Wraeclast, prices in Exalted):
+#    Fracturing Orb 360 ex (more than Divine 124) -> S; Orb of Chance 16.6 ex -> A; Greater Exalted Orb 11.4 ex -> B.
+Show # 2HSWORD currency S fix
+	Class == "Stackable Currency"
+	BaseType == "Fracturing Orb"
+	SetFontSize 45
+	SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect Red
+	MinimapIcon 0 Red Star
+
+Show # 2HSWORD currency A fix
+	Class == "Stackable Currency"
+	BaseType == "Orb of Chance"
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 245 105 90 255
+	PlayAlertSound 1 300
+	PlayEffect Red
+	MinimapIcon 0 Red Circle
+
+Show # 2HSWORD currency B fix
+	Class == "Stackable Currency"
+	BaseType == "Greater Exalted Orb"
+	SetFontSize 42
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 245 105 90 255
+	PlayAlertSound 2 300
+	PlayEffect Yellow
+	MinimapIcon 1 Yellow Circle
+
 # 1) Rare two-handed swords: the main upgrade slot. Loud.
 Show # 2HSWORD rare 2H sword
 	Rarity Rare
