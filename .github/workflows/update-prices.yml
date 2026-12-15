@@ -1,8 +1,6 @@
 name: update-prices
 on:
-  schedule:
-    - cron: "17 4 * * *"   # daily, 04:17 UTC
-  workflow_dispatch:
+  workflow_dispatch:   # manual only (user, 2026-12-16): Claude runs it when a fresh filter is needed
 permissions:
   contents: write
 jobs:
