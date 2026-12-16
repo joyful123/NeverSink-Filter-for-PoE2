@@ -708,15 +708,7 @@ Show # 2HSWORD magic boots
 	SetBorderColor 0 220 255 255
 	SetBackgroundColor 30 0 70 255
 
-# 5) Normal/magic two-handed swords: bases for Essence / Regal crafting.
-Show # 2HSWORD normal-magic 2H sword bases
-	Rarity Normal Magic
-	Class == "Two Hand Swords"
-	AreaLevel <= 64
-	SetFontSize 40
-	SetBorderColor 255 120 0 255
-	SetBackgroundColor 40 20 0 255
-	MinimapIcon 2 Orange Star
+# 5) (removed 2026-12-16 at user request: normal/magic 2H sword bases fall back to NeverSink defaults, which still show high-tier/endgame crafting bases)
 
 # 6) Rare pure-armour (Str) body/helmet/gloves: highlight a bit more than default.
 Show # 2HSWORD rare Str armour
