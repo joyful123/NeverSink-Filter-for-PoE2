@@ -2597,7 +2597,7 @@ Show # %H7 $type->xenotiering $tier->b !xeno_b
 	MinimapIcon 1 Yellow UpsideDownHouse
 
 Show # %H6 $type->xenotiering $tier->c !xeno_c
-	BaseType == "Crimson Copper" "Crimson Iron" "Crimson Leather" "Crimson Silver" "Scarlet Hide"
+	BaseType == "Sanguar Resin" "Crimson Iron" "Sanguar Thread" "Sanguar Oil" "Scarlet Hide"
 	SetFontSize 42
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -2621,7 +2621,7 @@ Show # %H6 $type->xenotiering $tier->c !xeno_c
 #	MinimapIcon 2 Grey UpsideDownHouse
 
 Hide # $type->xenotiering $tier->exhide !utility_minimize
-	BaseType == "Auric Gold" "Bloodvial of Eldra" "Bloodvial of Komaki" "Bloodvial of Rithva" "Bloodvial of Sevira" "Crimson Copper" "Crimson Iron" "Crimson Leather" "Crimson Silver" "Eternal Gold" "Incurable Hide" "Mark of Silas" "Raw Bloodstone" "Sanguine Iron" "Scarlet Hide" "Sovereign Iron" "Undying Hide" "Vermilion Gold"
+	BaseType == "Auric Gold" "Bloodvial of Eldra" "Bloodvial of Komaki" "Bloodvial of Rithva" "Bloodvial of Sevira" "Sanguar Resin" "Crimson Iron" "Sanguar Thread" "Sanguar Oil" "Eternal Gold" "Incurable Hide" "Mark of Silas" "Raw Bloodstone" "Sanguine Iron" "Scarlet Hide" "Sovereign Iron" "Undying Hide" "Vermilion Gold"
 	SetFontSize 18
 	SetBackgroundColor 20 20 0 0
 
