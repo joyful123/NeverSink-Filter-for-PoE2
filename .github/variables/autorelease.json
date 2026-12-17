@@ -6,11 +6,11 @@
     },
     {
       "name": "version",
-      "value": "1.0.0a"
+      "value": "1.0.1a"
     },
     {
       "name": "suffix",
-      "value": "Official Release Filters"
+      "value": "Renamed currencies and added migration"
     }
   ]
 }
